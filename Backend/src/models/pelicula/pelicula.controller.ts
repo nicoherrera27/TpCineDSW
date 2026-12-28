@@ -1,6 +1,23 @@
 import {prisma} from "../../lib/prisma";
-import {Request, Response} from "express";
+import {NextFunction, Request, Response} from "express";
 import {fetchTMDBPeliculas, buscarTMDBPeliculas, fetchGenerosTMDB} from "../../lib/tmdb";
+
+function sanitizePeliculaInput(req: Request, res: Response, next: NextFunction) {
+  req.body.sanitizedInput = {
+    Titulo: req.body.Titulo,
+    Generos: req.body.Generos,
+    Sinopsis: req.body.Sinopsis,
+    FechaEstreno: req.body.FechaEstreno,
+    Poster: req.body.Poster,
+  };
+  Object.keys(req.body.sanitizedInput).forEach((key) => {
+    if (req.body.sanitizedInput[key] === undefined) {
+      delete req.body.sanitizedInput[key];
+    }
+  });
+
+  next();
+}
 
 async function getPeliculas(req: Request, res: Response){
   try{
@@ -54,6 +71,19 @@ async function createPelicula (req: Request, res: Response){
   }
 }
 
+async function updatePelicula(req: Request, res: Response) {
+  try {
+    const { id } = req.params;
+    const peliculaActualizada = await prisma.pelicula.update({
+      where: { Id: Number(id) },
+      data: req.body.sanitizedInput,
+    });
+    res.status(200).json({ message: 'Pelicula actualizada', data: peliculaActualizada });
+  } catch (error: any) {
+    res.status(500).json({ message: error.message });
+  }
+}
+
 async function deletePelicula(req: Request, res: Response){
   try{
     const { id } = req.params;
@@ -67,5 +97,8 @@ async function deletePelicula(req: Request, res: Response){
   }
 }
 
-export {getPeliculas, createPelicula, getPelicula, deletePelicula};
- 
+export { getPeliculas, createPelicula, getPelicula, updatePelicula, deletePelicula, sanitizePeliculaInput };
+
+  
+
+   
