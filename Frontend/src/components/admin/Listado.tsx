@@ -218,16 +218,6 @@ export default function Listado() {
             </label>
 
             <label className="flex flex-col gap-1 text-xs text-zinc-300">
-              Poster (ruta o URL)
-              <input
-                type="text"
-                value={form.Poster}
-                onChange={(e) => setForm({ ...form, Poster: e.target.value })}
-                className="p-2 bg-[#161324] border border-secondary rounded-lg text-sm text-text-main focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </label>
-
-            <label className="flex flex-col gap-1 text-xs text-zinc-300">
               Sinopsis
               <textarea
                 rows={4}
