@@ -1,6 +1,8 @@
 ---
 import Sidebar from '../components/admin/Sidebar.astro';
 import '../styles/global.css';
+import Header from '../components/common/Header.astro';
+import Footer from '../components/common/Footer.astro';
 ---
 
 <!doctype html>
@@ -13,14 +15,65 @@ import '../styles/global.css';
     <meta name="generator" content={Astro.generator} />
     <title>Cineverse</title>
   </head>
-  <body class="bg-cine-glow text-text-main min-h-screen flex">
+  <body class="bg-cine-glow text-text-main min-h-screen flex flex-col">
 
-   
-    
+    <Header />
+
+    <!-- boton para abrir -->
+    <button
+      id="toggle-sidebar"
+      type="button"
+      aria-controls="admin-sidebar"
+      aria-expanded="false"
+      aria-label="Abrir menú de administración"
+      class="fixed top-4 right-4 z-30 rounded-lg border border-violet-400/30 bg-black/50 px-3 py-2 text-sm backdrop-blur hover:bg-violet-500/20"
+    >
+      ☰ Menú Admin
+    </button>
+
+    <!-- fondo oscuro cuando abro la sidebar -->
+    <div
+      id="sidebar-backdrop"
+      class="fixed inset-0 z-40 hidden bg-black/50"
+    ></div>
+
+    <!-- panel deslizable -->
+    <div
+      id="admin-sidebar"
+      class="fixed top-0 right-0 z-50 h-screen translate-x-full overflow-y-auto transition-transform duration-300 ease-in-out"
+    >
+      <Sidebar />
+    </div>
+
     <main class="flex-1">
-        <slot />
+      <slot />
     </main>
-     <Sidebar/>
+
+    <Footer />
+
+    <script>
+    const openBtn = document.getElementById('toggle-sidebar');
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+
+    // Abre o cierra la sidebar y el fondo oscuro
+    function setOpen(open: boolean) {
+      sidebar?.classList.toggle('translate-x-full', !open);
+      backdrop?.classList.toggle('hidden', !open);
+      openBtn?.setAttribute('aria-expanded', String(open));
+    }
+
+    openBtn?.addEventListener('click', () => {
+      const estaCerrada = sidebar?.classList.contains('translate-x-full');
+      setOpen(Boolean(estaCerrada));
+    });
+
+    // cierra tocando el fondo o esc
+    backdrop?.addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    });
+    </script>
   </body>
 </html>
 

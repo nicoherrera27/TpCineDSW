@@ -79,10 +79,7 @@ export default function CarouselEstrenos() {
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
 
   return (
-    <section className="w-full max-w-1xl mx-auto px-20 py-10">
-      <h2 className="text-2xl font-semibold text-text-main mb-4">
-        Próximos Estrenos
-      </h2>
+    <section className="w-full max-w-7xl mx-auto px-20 py-10">
 
       <div className="relative group">
         {/* Flecha izquierda */}
@@ -130,7 +127,7 @@ export default function CarouselEstrenos() {
                   {peli.Titulo}
                 </h3>
                 <p className="text-blue-400 text-xs">
-                  {peli.Generos || 'Sin géneros'}
+                  {peli.FechaEstreno || 'TBA'}
                 </p>
               </div>
             ))}

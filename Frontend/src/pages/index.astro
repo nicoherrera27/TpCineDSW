@@ -11,9 +11,9 @@ const peliculas = response.data.data;
 ---
 
 <Layout>
-  <CarouselEstrenos  client:load />
-  <h1 class="text-3xl font-bold pt-6 px-20">Cartelera</h1>
+  <h1 class="text-3xl font-bold pt-6 px-96">Cartelera</h1>
   <Cartelera peliculas={peliculas}/>
-  
-  
+  <h2 class="text-2xl font-bold pt-6 px-96">Próximos Estrenos</h2>
+  <CarouselEstrenos  client:load />
 </Layout>
+
