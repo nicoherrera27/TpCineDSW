@@ -20,7 +20,7 @@ export default function CarouselEstrenos() {
   const autoplay = useRef(
     Autoplay({
       delay: 10000,             // 10 segundos entre cada avance
-      stopOnInteraction: true, //  se apaga al usar flechas o arrastrar
+      stopOnInteraction: true, // se apaga al usar flechas o arrastrar
     })
   );
 
@@ -34,7 +34,7 @@ export default function CarouselEstrenos() {
     [autoplay.current]
   );
 
-  // Trae solo las películas con fecha de estreno futura
+  // trae solo las películas con fecha de estreno futura
   useEffect(() => {
     const fetchEstrenos = async () => {
       try {
@@ -69,7 +69,6 @@ export default function CarouselEstrenos() {
     };
   }, [emblaApi, onSelect]);
 
-  // Recalcula el carrusel cuando llegan las películas del backend
   useEffect(() => {
     if (!emblaApi) return;
     emblaApi.reInit();
@@ -79,34 +78,36 @@ export default function CarouselEstrenos() {
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
 
   return (
-    <section className="w-full max-w-7xl mx-auto px-20 py-10">
+    <section className="w-full max-w-7xl mx-auto px-8 py-6">
+      <div className="rounded-2xl border border-secondary/60 bg-transparent p-6">
+        {/* encabezado: titulo a la izquierda y flechas a la derecha */}
+        <div className="mb-5 flex items-center justify-between gap-4">
+          <h2 className="text-2xl font-bold tracking-wide text-text-main">
+            Próximos Estrenos
+          </h2>
 
-      <div className="relative group">
-        {/* Flecha izquierda */}
-        {canGoPrev && (
-          <button
-            onClick={scrollPrev}
-            className="absolute -left-5 top-1/2 -translate-y-1/2 z-10
-                       w-10 h-10 rounded-full
-                       bg-secondary/80 hover:bg-primary
-                       text-white flex items-center justify-center
-                       transition-all duration-200
-                       opacity-0 group-hover:opacity-100
-                       shadow-lg shadow-black/40 cursor-pointer"
-            aria-label="Anterior"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
-              <path fillRule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clipRule="evenodd" />
-            </svg>
-          </button>
-        )}
+          <div className="flex items-center gap-2">
+            <button type="button" onClick={scrollPrev} disabled={!canGoPrev} className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-secondary/60 bg-white/5 text-text-main transition-colors hover:bg-secondary/40 disabled:cursor-not-allowed disabled:opacity-40" aria-label="Anterior">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fillRule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clipRule="evenodd" />
+              </svg>
+            </button>
 
-        {/* Zona visible del carrusel (oculta las que quedan afuera) */}        <div className="overflow-hidden" ref={emblaRef}>
+            <button type="button" onClick={scrollNext} disabled={!canGoNext} className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-secondary/60 bg-white/5 text-text-main transition-colors hover:bg-secondary/40 disabled:cursor-not-allowed disabled:opacity-40" aria-label="Siguiente">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        {/* zona visible del carrusel (oculta las que quedan afuera) */}
+        <div className="overflow-hidden" ref={emblaRef}>
           <div className="flex -ml-4">
             {peliculas.map((peli) => (
               <div
                 key={peli.Id}
-                className="shrink-0 grow-0 min-w-0 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/6 pl-4 flex flex-col items-center"
+                className="shrink-0 grow-0 min-w-0 basis-1/3 sm:basis-1/4 md:basis-1/5 lg:basis-1/5 pl-4 flex flex-col items-center"
               >
                 {peli.Poster && !peli.Poster.includes('null') ? (
                   <img
@@ -133,25 +134,6 @@ export default function CarouselEstrenos() {
             ))}
           </div>
         </div>
-
-        {/* Flecha derecha */}
-        {canGoNext && (
-          <button
-            onClick={scrollNext}
-            className="absolute -right-5 top-1/2 -translate-y-1/2 z-10
-                       w-10 h-10 rounded-full
-                       bg-secondary/80 hover:bg-primary
-                       text-white flex items-center justify-center
-                       transition-all duration-200
-                       opacity-0 group-hover:opacity-100
-                       shadow-lg shadow-black/40 cursor-pointer"
-            aria-label="Siguiente"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
-              <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" />
-            </svg>
-          </button>
-        )}
       </div>
     </section>
   );
